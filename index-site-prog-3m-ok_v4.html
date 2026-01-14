@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Grand Voyage de Lecture - CE1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --syll1: #ef4444; /* Rouge pour la 1ère syllabe */
+            --syll2: #1e293b; /* Bleu sombre pour la 2ème syllabe */
+        }
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #fffaf0;
+            background-image: url("https://www.transparenttextures.com/patterns/kids-background.png");
+        }
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+        .syll-1 { color: var(--syll1); font-weight: 800; }
+        .syll-2 { color: var(--syll2); font-weight: 800; }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 4px solid #ffffff;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+        }
+        
+        .btn-month-active {
+            background: linear-gradient(135deg, #60a5fa, #3b82f6);
+            color: white !important;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 15px rgba(59, 130, 246, 0.4);
+        }
+        
+        .btn-week-active {
+            background: #fbbf24 !important;
+            color: white !important;
+            border-color: #f59e0b !important;
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse-star {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        .star-active {
+            animation: pulse-star 0.5s ease-in-out;
+            color: #fbbf24 !important;
+        }
+
+        .bouncy { animation: bounce 2s infinite; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    </style>
+</head>
+<body class="p-2 md:p-6 pb-20">
+
+    <div class="max-w-6xl mx-auto">
+        <!-- HEADER -->
+        <div class="relative bg-white p-6 md:p-10 rounded-[50px] shadow-2xl border-b-8 border-blue-400 mb-8 overflow-hidden">
+            <div class="relative flex flex-col md:flex-row items-center justify-between">
+                <div class="flex items-center space-x-6">
+                    <div class="text-6xl md:text-7xl bouncy">🦄</div>
+                    <div>
+                        <h1 class="text-3xl md:text-5xl text-blue-600 font-bold">Le Voyage des Mots</h1>
+                        <p class="text-orange-400 font-bold text-lg md:text-xl">Deviens un champion de lecture ! 🏆</p>
+                    </div>
+                </div>
+                <button onclick="toggleInstructions()" class="mt-6 md:mt-0 bg-blue-500 hover:bg-blue-600 text-white px-8 py-3 rounded-full font-bold shadow-lg transition-all flex items-center">
+                    <i class="fas fa-magic mr-2"></i> Guide Magique
+                </button>
+            </div>
+        </div>
+
+        <!-- MODAL GUIDE -->
+        <div id="guide-modal" class="hidden fixed inset-0 bg-blue-900/60 z-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-[40px] p-8 max-w-2xl w-full border-8 border-yellow-400 shadow-2xl">
+                <h2 class="text-3xl text-blue-600 font-bold mb-6 text-center font-title">Comment jouer ?</h2>
+                <div class="grid gap-4 text-lg">
+                    <div class="flex items-center p-4 bg-blue-50 rounded-2xl"><span class="text-3xl mr-4">💎</span><p><b>Mots Trésors :</b> Apprends 4 mots et leurs syllabes.</p></div>
+                    <div class="flex items-center p-4 bg-orange-50 rounded-2xl"><span class="text-3xl mr-4">⏱️</span><p><b>Chrono :</b> Lis le texte le plus vite possible !</p></div>
+                    <div class="flex items-center p-4 bg-purple-50 rounded-2xl"><span class="text-3xl mr-4">✍️</span><p><b>Dictée :</b> Entraîne-toi à écrire la phrase mystère.</p></div>
+                    <div class="flex items-center p-4 bg-green-50 rounded-2xl"><span class="text-3xl mr-4">⭐</span><p><b>Étoiles :</b> Gagne une étoile chaque jour.</p></div>
+                </div>
+                <button onclick="toggleInstructions()" class="mt-8 w-full bg-orange-400 text-white py-4 rounded-2xl font-bold text-xl shadow-lg">C'est parti ! 🚀</button>
+            </div>
+        </div>
+
+        <!-- NAVIGATION MOIS -->
+        <div class="flex justify-center gap-4 mb-10 overflow-x-auto pb-4">
+            <button onclick="changeMonth(1)" id="m-btn-1" class="btn-month-active min-w-[140px] p-5 rounded-3xl font-bold bg-white text-blue-400 border-4 border-blue-50 transition-all">🌱 MOIS 1</button>
+            <button onclick="changeMonth(2)" id="m-btn-2" class="min-w-[140px] p-5 rounded-3xl font-bold bg-white text-blue-400 border-4 border-blue-50 transition-all">🌿 MOIS 2</button>
+            <button onclick="changeMonth(3)" id="m-btn-3" class="min-w-[140px] p-5 rounded-3xl font-bold bg-white text-blue-400 border-4 border-blue-50 transition-all">🌳 MOIS 3</button>
+        </div>
+
+        <!-- NAVIGATION SEMAINE -->
+        <div class="flex justify-center items-center space-x-4 mb-10">
+            <span class="font-bold text-gray-400 uppercase tracking-widest text-sm">Étape :</span>
+            <div class="flex space-x-3" id="week-selector"></div>
+        </div>
+
+        <!-- CONTENU -->
+        <div class="grid lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-4 glass p-8 rounded-[50px]">
+                <h3 class="text-2xl text-blue-500 mb-8 font-bold flex items-center">
+                    <i class="fas fa-gem mr-3 text-yellow-400"></i> Mots Trésors
+                </h3>
+                <div id="words-list" class="space-y-6"></div>
+            </div>
+
+            <div class="lg:col-span-8 space-y-8">
+                <div class="glass p-8 rounded-[50px] border-orange-200">
+                    <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                        <h3 class="text-2xl text-orange-500 font-bold">⏱️ Lecture Chrono</h3>
+                        <div class="bg-gray-900 text-green-400 px-8 py-3 rounded-2xl border-4 border-gray-700">
+                            <span id="timer-display" class="text-4xl font-mono font-bold">00:00</span>
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-[40px] shadow-inner mb-8">
+                        <p id="reading-text" class="text-2xl md:text-3xl leading-[2.5] text-gray-800 text-center"></p>
+                    </div>
+                    <div class="flex gap-4">
+                        <button onclick="toggleTimer()" id="timer-btn" class="flex-1 bg-green-500 text-white py-5 rounded-[30px] text-2xl font-bold shadow-[0_8px_0_#15803d] active:shadow-none active:translate-y-2 transition-all">J'AI FINI ! 🚀</button>
+                        <button onclick="resetTimer()" class="bg-gray-100 text-gray-400 px-8 rounded-[30px] hover:bg-gray-200 transition"><i class="fas fa-undo text-2xl"></i></button>
+                    </div>
+                </div>
+
+                <div class="glass p-8 rounded-[50px] bg-purple-50 border-4 border-dashed border-purple-200">
+                    <h3 class="text-2xl text-purple-600 font-bold mb-4">✍️ Dictée Mystère</h3>
+                    <div id="dictation-text" class="hidden p-6 bg-white rounded-3xl border-2 border-purple-200 text-xl text-purple-900 mb-6 italic text-center"></div>
+                    <button onclick="toggleDictation()" class="w-full bg-white text-purple-500 py-4 rounded-[30px] font-bold border-2 border-purple-200 hover:bg-purple-100 transition shadow-sm">
+                        👁️ Voir la phrase secrète
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TRACKER -->
+        <div class="mt-12 bg-white p-10 rounded-[60px] shadow-2xl border-8 border-yellow-100">
+            <h3 class="text-2xl text-center text-blue-500 mb-8 font-bold uppercase">Mon Calendrier 🏆</h3>
+            <div class="grid grid-cols-2 md:grid-cols-6 gap-6" id="tracker"></div>
+            <div id="celebration" class="hidden mt-10 p-8 bg-green-400 rounded-[40px] text-center shadow-xl animate-bounce">
+                <p class="text-3xl text-white font-bold">BRAVO ! TU ES UN GÉNIE ! 🎆🎊</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const curriculum = {
+            1: { // MOIS 1
+                1: {
+                    words: [
+                        {m:"Dans", s1:"D", s2:"ans", ex:"Le chat est dans le sac."},
+                        {m:"Avec", s1:"A", s2:"vec", ex:"Je joue avec mon ami."},
+                        {m:"Mais", s1:"M", s2:"ais", ex:"Il pleut mais j'ai mon manteau."},
+                        {m:"Aussi", s1:"Au", s2:"ssi", ex:"Moi aussi je veux un gâteau."}
+                    ],
+                    lecture: [["Le", ""], ["pe", "tit"], ["chat", ""], ["est", ""], ["dans", ""], ["la", ""], ["cui", "sine"], ["a", "vec"], ["ma", "man."], ["Il", ""], ["est", ""], ["con", "tent"], ["mais", ""], ["il", ""], ["a", ""], ["faim."], ["Il", ""], ["veut", ""], ["au", "ssi"], ["du", ""], ["lait."]],
+                    dictation: "Voici mon ami avec un sac bleu."
+                },
+                2: {
+                    words: [
+                        {m:"Comme", s1:"Co", s2:"mme", ex:"Il court comme un lapin."},
+                        {m:"Chez", s1:"Ch", s2:"ez", ex:"Je vais chez ma mamie."},
+                        {m:"Voici", s1:"Voi", s2:"ci", ex:"Voici mon beau dessin."},
+                        {m:"Plus", s1:"Pl", s2:"us", ex:"Je veux plus de frites !"}
+                    ],
+                    lecture: [["Il", ""], ["court", ""], ["co", "mme"], ["un", ""], ["la", "pin"], ["pour", ""], ["al", "ler"], ["chez", ""], ["son", ""], ["pa", "py."], ["Voi", "ci"], ["sa", ""], ["mai", "son."], ["Il", ""], ["veut", ""], ["pl", "us"], ["de", ""], ["ca", "ro", "ttes."]],
+                    dictation: "Le lapin est chez son ami."
+                },
+                3: {
+                    words: [
+                        {m:"Ballon", s1:"Ba", s2:"llon", ex:"Le ballon est rouge."},
+                        {m:"Jardin", s1:"Jar", s2:"din", ex:"On joue dans le jardin."},
+                        {m:"Petit", s1:"Pe", s2:"tit", ex:"C'est un petit chien."},
+                        {m:"Mouton", s1:"Mou", s2:"ton", ex:"Le mouton mange de l'herbe."}
+                    ],
+                    lecture: [["Dans", ""], ["le", ""], ["jar", "din,"], ["le", ""], ["pe", "tit"], ["mou", "ton"], ["joue", ""], ["a", "vec"], ["un", ""], ["ba", "llon"], ["rou", "ge."], ["Il", ""], ["sau", "te"], ["par", "tout."]],
+                    dictation: "Le petit mouton joue dans le jardin."
+                },
+                4: {
+                    words: [
+                        {m:"Enfant", s1:"En", s2:"fant", ex:"L'enfant fait un dessin."},
+                        {m:"Manger", s1:"Man", s2:"ger", ex:"Il faut bien manger."},
+                        {m:"Pomme", s1:"Po", s2:"mme", ex:"Je mange une pomme."},
+                        {m:"Table", s1:"Ta", s2:"ble", ex:"Le livre est sur la table."}
+                    ],
+                    lecture: [["L'", "en", "fant"], ["veut", ""], ["man", "ger"], ["u", "ne"], ["po", "mme"], ["sur", ""], ["la", ""], ["ta", "ble."], ["E", "lle"], ["est", ""], ["bien", ""], ["rou", "ge"], ["et", ""], ["su", "crée."]],
+                    dictation: "L'enfant mange une pomme rouge sur la table."
+                }
+            },
+            2: { // MOIS 2 : Sons complexes
+                1: {
+                    words: [
+                        {m:"Oiseau", s1:"Oi", s2:"seau", ex:"L'oiseau chante sur le toit."},
+                        {m:"Voiture", s1:"Voi", s2:"ture", ex:"La voiture roule vite."},
+                        {m:"Maison", s1:"Mai", s2:"son", ex:"Ma maison est grande."},
+                        {m:"Roi", s1:"R", s2:"oi", ex:"Le roi porte une couronne."}
+                    ],
+                    lecture: [["Le", ""], ["r", "oi"], ["mon", "te"], ["dans", ""], ["sa", ""], ["voi", "ture"], ["pour", ""], ["al", "ler"], ["à", ""], ["sa", ""], ["mai", "son."], ["Un", ""], ["bel", ""], ["oi", "seau"], ["chan", "te"], ["sur", ""], ["le", ""], ["toit."]],
+                    dictation: "Le roi voit un oiseau dans sa voiture."
+                },
+                2: {
+                    words: [
+                        {m:"Château", s1:"Châ", s2:"teau", ex:"Le roi vit au château."},
+                        {m:"Bleu", s1:"Bl", s2:"eu", ex:"Le ciel est tout bleu."},
+                        {m:"Beaucoup", s1:"Beau", s2:"coup", ex:"J'ai beaucoup d'amis."},
+                        {m:"Nouveau", s1:"Nou", s2:"veau", ex:"J'ai un nouveau livre."}
+                    ],
+                    lecture: [["C'est", ""], ["le", ""], ["nou", "veau"], ["châ", "teau"], ["bleu."], ["Il", ""], ["y", ""], ["a", ""], ["beau", "coup"], ["de", ""], ["drap", "eaux"], ["qui", ""], ["bou", "gent"], ["dans", ""], ["le", ""], ["vent."]],
+                    dictation: "Il y a beaucoup de bleu au nouveau château."
+                },
+                3: {
+                    words: [
+                        {m:"Montagne", s1:"Mon", s2:"tagne", ex:"La montagne est haute."},
+                        {m:"Soleil", s1:"So", s2:"leil", ex:"Le soleil brille fort."},
+                        {m:"Papillon", s1:"Pa", s2:"pi", s3:"llon", ex:"Le papillon vole."},
+                        {m:"Fille", s1:"Fi", s2:"lle", ex:"La petite fille sourit."}
+                    ],
+                    lecture: [["La", ""], ["fi", "lle"], ["re", "gar", "de"], ["le", ""], ["so", "leil"], ["sur", ""], ["la", ""], ["mon", "tagne."], ["Un", ""], ["jo", "li"], ["pa", "pi", "llon"], ["vo", "le"], ["près", ""], ["d'el", "le."]],
+                    dictation: "Le papillon vole sous le soleil de la montagne."
+                },
+                4: {
+                    words: [
+                        {m:"Demain", s1:"De", s2:"main", ex:"Demain, on va au zoo."},
+                        {m:"Pendant", s1:"Pen", s2:"dant", ex:"Il dort pendant le film."},
+                        {m:"Soudain", s1:"Sou", s2:"dain", ex:"Soudain, il s'arrête."},
+                        {m:"Longtemps", s1:"Long", s2:"temps", ex:"Il marche longtemps."}
+                    ],
+                    lecture: [["De", "main,"], ["c'est", ""], ["la", ""], ["fête."], ["On", ""], ["at", "tend"], ["long", "temps."], ["Sou", "dain,"], ["pen", "dant"], ["le", ""], ["re", "pas,"], ["on", ""], ["en", "tend"], ["la", ""], ["mu", "si", "que."]],
+                    dictation: "Demain, il marchera longtemps pendant la fête."
+                }
+            },
+            3: { // MOIS 3 : Maîtrise
+                1: {
+                    words: [
+                        {m:"Toujours", s1:"Tou", s2:"jours", ex:"Il est toujours en retard."},
+                        {m:"Jamais", s1:"Ja", s2:"mais", ex:"Il ne ment jamais."},
+                        {m:"Grand", s1:"Gr", s2:"and", ex:"Mon papa est très grand."},
+                        {m:"Temps", s1:"T", s2:"emps", ex:"Quel beau temps !"}
+                    ],
+                    lecture: [["Le", ""], ["gr", "and"], ["chi", "en"], ["joue", ""], ["tou", "jours."], ["Il", ""], ["ne", ""], ["s'ar", "rê", "te"], ["ja", "mais."], ["Il", ""], ["fait", ""], ["beau", ""], ["t", "emps"], ["de", "hors."]],
+                    dictation: "Le grand chien joue toujours dehors par beau temps."
+                },
+                2: {
+                    words: [
+                        {m:"Girafe", s1:"Gi", s2:"rafe", ex:"La girafe a un long cou."},
+                        {m:"Garçon", s1:"Gar", s2:"çon", ex:"Le garçon est sage."},
+                        {m:"Glace", s1:"Gla", s2:"ce", ex:"J'aime la glace au riz."},
+                        {m:"Guitare", s1:"Gui", s2:"tare", ex:"Il joue de la guitare."}
+                    ],
+                    lecture: [["Le", ""], ["gar", "çon"], ["man", "ge"], ["u", "ne"], ["gla", "ce"], ["de", "vant"], ["la", ""], ["gi", "rafe."], ["Son", ""], ["a", "mi"], ["joue", ""], ["de", ""], ["la", ""], ["gui", "tare."]],
+                    dictation: "Le garçon mange une glace devant la grande girafe."
+                },
+                3: {
+                    words: [
+                        {m:"Mangent", s1:"Man", s2:"gent", ex:"Les chats mangent du riz."},
+                        {m:"Jouent", s1:"J", s2:"ouent", ex:"Ils jouent dans la cour."},
+                        {m:"Chantent", s1:"Chan", s2:"tent", ex:"Les oiseaux chantent le matin."},
+                        {m:"Ensemble", s1:"En", s2:"semble", ex:"Ils travaillent ensemble."}
+                    ],
+                    lecture: [["Les", ""], ["oi", "seaux"], ["chan", "tent"], ["bien."], ["Ils", ""], ["man", "gent"], ["en", "semble."], ["Les", ""], ["en", "fants"], ["j", "ouent"], ["dans", ""], ["la", ""], ["cour."]],
+                    dictation: "Les enfants chantent et jouent ensemble dans la cour."
+                },
+                4: {
+                    words: [
+                        {m:"Ensuite", s1:"En", s2:"suite", ex:"Je mange, ensuite je dors."},
+                        {m:"Enfin", s1:"En", s2:"fin", ex:"Enfin, c'est fini !"},
+                        {m:"Bientôt", s1:"Bien", s2:"tôt", ex:"C'est bientôt Noël."},
+                        {m:"Vacances", s1:"Va", s2:"can", ex:"Vive les vacances !"}
+                    ],
+                    lecture: [["En", "fin,"], ["c'est", ""], ["bien", "tôt"], ["les", ""], ["va", "can", "ces !"], ["En", "suite,"], ["on", ""], ["i", "ra"], ["jou", "er"], ["sur", ""], ["la", ""], ["pla", "ge."]],
+                    dictation: "Enfin, c'est bientôt les vacances sur la plage !"
+                }
+            }
+        };
+
+        let currentMonth = 1;
+        let currentWeek = 1;
+        let timer = null;
+        let seconds = 0;
+
+        function changeMonth(m) {
+            currentMonth = m;
+            currentWeek = 1;
+            updateUI();
+        }
+
+        function changeWeek(w) {
+            currentWeek = w;
+            updateUI();
+        }
+
+        function updateUI() {
+            // Update Month Buttons
+            for(let i=1; i<=3; i++) {
+                document.getElementById(`m-btn-${i}`).className = (i === currentMonth) ? 
+                    "btn-month-active min-w-[140px] p-5 rounded-3xl font-bold transition-all" : 
+                    "min-w-[140px] p-5 rounded-3xl font-bold bg-white text-blue-400 border-4 border-blue-50 transition-all";
+            }
+            
+            // Update Week Selector
+            const weekSel = document.getElementById('week-selector');
+            weekSel.innerHTML = '';
+            for(let i=1; i<=4; i++) {
+                const btn = document.createElement('button');
+                btn.className = (i === currentWeek) ? "btn-week-active w-12 h-12 rounded-2xl border-2 font-bold shadow-md" : "w-12 h-12 rounded-2xl border-2 border-gray-100 bg-white font-bold text-gray-400 hover:border-orange-200 transition";
+                btn.textContent = i;
+                btn.onclick = () => changeWeek(i);
+                weekSel.appendChild(btn);
+            }
+
+            const data = curriculum[currentMonth][currentWeek];
+            
+            // Words List
+            document.getElementById('words-list').innerHTML = data.words.map(w => `
+                <div class="p-5 bg-white border-2 border-gray-100 rounded-3xl shadow-sm hover:border-blue-200 transition">
+                    <p class="text-2xl mb-1 tracking-widest"><span class="syll-1">${w.s1}</span><span class="syll-2">${w.s2 || ''}</span></p>
+                    <p class="text-sm text-gray-500 font-medium italic">"${w.ex}"</p>
+                </div>
+            `).join('');
+
+            // Reading Text (Syllabic)
+            document.getElementById('reading-text').innerHTML = data.lecture.map(wordArr => {
+                const sylls = wordArr.filter(s => s !== "");
+                if (sylls.length === 1) return `<b>${sylls[0]}</b>`;
+                return sylls.map((s, idx) => `<span class="${idx % 2 === 0 ? 'syll-1' : 'syll-2'}">${s}</span>`).join('');
+            }).join(' ');
+
+            document.getElementById('dictation-text').textContent = data.dictation;
+            document.getElementById('dictation-text').classList.add('hidden');
+            resetTimer();
+            loadTracker();
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('timer-btn');
+            if(!timer) {
+                btn.textContent = "STOP ! 🛑";
+                btn.classList.replace('bg-green-500', 'bg-red-500');
+                timer = setInterval(() => {
+                    seconds++;
+                    let m = Math.floor(seconds/60);
+                    let s = seconds%60;
+                    document.getElementById('timer-display').textContent = `${m<10?'0'+m:m}:${s<10?'0'+s:s}`;
+                }, 1000);
+            } else {
+                clearInterval(timer);
+                timer = null;
+                btn.textContent = "C'EST PARTI ! 🚀";
+                btn.classList.replace('bg-red-500', 'bg-green-500');
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(timer);
+            timer = null;
+            seconds = 0;
+            document.getElementById('timer-display').textContent = "00:00";
+            const btn = document.getElementById('timer-btn');
+            btn.textContent = "C'EST PARTI ! 🚀";
+            btn.className = "flex-1 bg-green-500 hover:bg-green-600 text-white py-5 rounded-[30px] text-2xl font-bold shadow-[0_8px_0_#15803d] active:shadow-none active:translate-y-2 transition-all";
+        }
+
+        function toggleInstructions() { document.getElementById('guide-modal').classList.toggle('hidden'); }
+        function toggleDictation() { document.getElementById('dictation-text').classList.toggle('hidden'); }
+
+        const days = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'];
+        function loadTracker() {
+            const container = document.getElementById('tracker');
+            const storageKey = `ce1_v4_m${currentMonth}_w${currentWeek}`;
+            const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+            container.innerHTML = days.map(day => `
+                <div class="flex flex-col items-center p-4 bg-gray-50 rounded-3xl border-2 border-transparent">
+                    <span class="text-xs font-bold text-gray-400 mb-2 uppercase">${day}</span>
+                    <label class="cursor-pointer">
+                        <input type="checkbox" onchange="saveDay('${day}')" ${saved[day]?'checked':''} class="hidden peer">
+                        <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-3xl border-4 border-gray-100 peer-checked:bg-yellow-400 peer-checked:text-white transition-all shadow-sm">
+                            ${saved[day] ? '⭐' : '☁️'}
+                        </div>
+                    </label>
+                </div>
+            `).join('');
+            checkWeekStatus();
+        }
+
+        function saveDay(day) {
+            const storageKey = `ce1_v4_m${currentMonth}_w${currentWeek}`;
+            const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+            saved[day] = !saved[day];
+            localStorage.setItem(storageKey, JSON.stringify(saved));
+            loadTracker();
+        }
+
+        function checkWeekStatus() {
+            const storageKey = `ce1_v4_m${currentMonth}_w${currentWeek}`;
+            const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+            const count = Object.values(saved).filter(v => v).length;
+            document.getElementById('celebration').className = (count >= 6) ? "mt-10 p-8 bg-green-400 rounded-[40px] text-center shadow-xl animate-bounce" : "hidden";
+        }
+
+        window.onload = updateUI;
+    </script>
+</body>
+</html>

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Aventure de Lecture CE1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: #FFFAF0; /* Floral White pour un aspect doux */
+            background-image: radial-gradient(#FFD700 0.5px, transparent 0.5px);
+            background-size: 20px 20px;
+        }
+        h1, h2, h3, .font-kids {
+            font-family: 'Fredoka', sans-serif;
+        }
+        .bouncy {
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .syllable-1 { color: #FF4757; font-weight: 800; }
+        .syllable-2 { color: #2F3542; font-weight: 800; }
+        .tab-active {
+            background-color: #FF6B6B !important;
+            color: white !important;
+            transform: scale(1.1);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 4px solid #fff;
+        }
+        .btn-game {
+            transition: all 0.2s;
+            box-shadow: 0 4px 0 #b91c1c;
+        }
+        .btn-game:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #b91c1c;
+        }
+    </style>
+</head>
+<body class="p-2 md:p-6">
+
+    <div class="max-w-5xl mx-auto">
+        <!-- HEADER AVEC COACH -->
+        <div class="flex flex-col md:flex-row items-center justify-between mb-8 bg-white p-6 rounded-[40px] shadow-lg border-4 border-yellow-400">
+            <div class="flex items-center space-x-4">
+                <div class="text-6xl bouncy">⭐</div>
+                <div>
+                    <h1 class="text-3xl md:text-4xl text-orange-500 font-bold">L'Aventure des Mots !</h1>
+                    <p class="text-gray-600 font-semibold">Le défi des 30 jours pour devenir un Champion 🏆</p>
+                </div>
+            </div>
+            <button onclick="toggleInstructions()" class="mt-4 md:mt-0 bg-yellow-400 hover:bg-yellow-500 text-yellow-900 px-6 py-3 rounded-full font-bold flex items-center">
+                <i class="fas fa-question-circle mr-2"></i> Comment jouer ?
+            </button>
+        </div>
+
+        <!-- MODAL INSTRUCTIONS -->
+        <div id="instruction-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-[40px] p-8 max-w-2xl w-full border-8 border-blue-400">
+                <h2 class="text-3xl text-blue-500 mb-4 font-bold">Bonjour petit aventurier ! 👋</h2>
+                <div class="space-y-4 text-lg text-gray-700">
+                    <p>Voici comment utiliser ton application pour devenir super fort :</p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Étape 1 :</strong> Choisis ta semaine en haut.</li>
+                        <li><strong>Étape 2 :</strong> Apprends tes <span class="text-red-500 font-bold">Mots Trésors</span>. Lis-les en chantant les syllabes !</li>
+                        <li><strong>Étape 3 :</strong> Fais ton <span class="text-green-500 font-bold">Chrono-Lecture</span>. Essaie de battre ton record chaque jour.</li>
+                        <li><strong>Étape 4 :</strong> Demande à un adulte de te faire la <span class="text-purple-500 font-bold">Dictée Mystère</span>.</li>
+                        <li><strong>Étape 5 :</strong> Coche ta case dans le tableau pour gagner des étoiles !</li>
+                    </ul>
+                </div>
+                <button onclick="toggleInstructions()" class="mt-8 w-full bg-blue-500 text-white py-4 rounded-3xl font-bold text-xl hover:bg-blue-600">C'est parti ! 🚀</button>
+            </div>
+        </div>
+
+        <!-- NAVIGATION SEMAINE (TABS) -->
+        <div class="flex flex-wrap justify-center gap-3 mb-8">
+            <button onclick="showWeek(1)" id="tab1" class="tab-active px-6 py-4 rounded-3xl font-bold bg-white text-gray-500 transition-all border-4 border-transparent">Semaine 1 🍎</button>
+            <button onclick="showWeek(2)" id="tab2" class="px-6 py-4 rounded-3xl font-bold bg-white text-gray-500 transition-all border-4 border-transparent">Semaine 2 🌟</button>
+            <button onclick="showWeek(3)" id="tab3" class="px-6 py-4 rounded-3xl font-bold bg-white text-gray-500 transition-all border-4 border-transparent">Semaine 3 🐾</button>
+            <button onclick="showWeek(4)" id="tab4" class="px-6 py-4 rounded-3xl font-bold bg-white text-gray-500 transition-all border-4 border-transparent">Semaine 4 🚀</button>
+        </div>
+
+        <!-- CONTENU DES SEMAINES -->
+        <div id="weeks-container" class="space-y-8">
+            
+            <!-- SEMAINE 1 -->
+            <div id="week1" class="week-content grid lg:grid-cols-3 gap-6 animate-fade-in">
+                <!-- Mots Trésors -->
+                <div class="lg:col-span-1 glass p-6 rounded-[40px] border-blue-200">
+                    <h3 class="text-2xl text-blue-500 mb-6 flex items-center font-bold">
+                        <i class="fas fa-gem mr-2 text-yellow-400"></i> Mots Trésors
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-blue-50 rounded-2xl border-2 border-blue-100 group">
+                            <p class="text-2xl mb-1 tracking-widest"><span class="syllable-1">D-</span><span class="syllable-2">ANS</span></p>
+                            <p class="text-sm text-gray-500 italic">"Le chat dort dans le panier."</p>
+                        </div>
+                        <div class="p-4 bg-pink-50 rounded-2xl border-2 border-pink-100">
+                            <p class="text-2xl mb-1 tracking-widest"><span class="syllable-1">A-</span><span class="syllable-2">VEC</span></p>
+                            <p class="text-sm text-gray-500 italic">"Je joue avec ma balle."</p>
+                        </div>
+                        <div class="p-4 bg-green-50 rounded-2xl border-2 border-green-100">
+                            <p class="text-2xl mb-1 tracking-widest"><span class="syllable-1">M-</span><span class="syllable-2">AIS</span></p>
+                            <p class="text-sm text-gray-500 italic">"Il pleut mais j'ai mon parapluie."</p>
+                        </div>
+                        <div class="p-4 bg-purple-50 rounded-2xl border-2 border-purple-100">
+                            <p class="text-2xl mb-1 tracking-widest"><span class="syllable-1">AU-</span><span class="syllable-2">SSI</span></p>
+                            <p class="text-sm text-gray-500 italic">"Moi aussi je veux jouer !"</p>
+                        </div>
+                        <div class="p-4 bg-yellow-50 rounded-2xl border-2 border-yellow-100">
+                            <p class="text-2xl mb-1 tracking-widest"><span class="syllable-1">CO-</span><span class="syllable-2">MME</span></p>
+                            <p class="text-sm text-gray-500 italic">"Il court comme un lapin."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lecture Chrono -->
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="glass p-8 rounded-[40px] border-orange-200">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+                            <h3 class="text-2xl text-orange-500 font-bold mb-4 md:mb-0">⏱️ Chrono-Lecture</h3>
+                            <div class="flex items-center bg-gray-100 px-6 py-3 rounded-2xl">
+                                <span id="display1" class="text-4xl font-mono font-bold text-gray-800">00:00</span>
+                            </div>
+                        </div>
+                        <p class="text-2xl leading-relaxed text-gray-800 bg-white p-6 rounded-3xl border-2 border-gray-100 shadow-inner mb-6" style="line-height: 2.2;">
+                            Aujourd'hui, c'est lundi. Le <span class="syllable-1">pe-</span><span class="syllable-2">tit</span> <span class="syllable-1">gar-</span><span class="syllable-2">çon</span> est <b>dans</b> sa <span class="syllable-1">cham-</span><span class="syllable-2">bre</span> <b>avec</b> son robot. Il est <span class="syllable-1">con-</span><span class="syllable-2">tent</span> <b>mais</b> il doit <span class="syllable-1">ran-</span><span class="syllable-2">ger</span> ses jouets. <b>Comme</b> il est rapide, il finit vite.
+                        </p>
+                        <div class="flex gap-4">
+                            <button onclick="toggleTimer(1)" id="btnTimer1" class="flex-1 bg-green-500 text-white text-xl py-4 rounded-3xl font-bold shadow-lg transform transition active:scale-95">Démarrer le Défi !</button>
+                            <button onclick="resetTimer(1)" class="bg-gray-200 text-gray-600 px-6 rounded-3xl hover:bg-gray-300 transition">
+                                <i class="fas fa-undo"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Dictée Mystère -->
+                    <div class="glass p-8 rounded-[40px] border-purple-200 bg-purple-50 bg-opacity-50">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-purple-500 text-white p-3 rounded-2xl mr-4"><i class="fas fa-pencil-alt text-xl"></i></div>
+                            <h3 class="text-2xl text-purple-600 font-bold">La Dictée Mystère</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">⚠️ Réservé aux parents : Clique pour voir la phrase à dicter.</p>
+                        <div id="dictee-content-1" class="hidden p-4 bg-white border-4 border-dashed border-purple-300 rounded-2xl text-xl text-purple-900 mb-4">
+                            "Voici mon ami avec un livre dans son sac."
+                        </div>
+                        <button onclick="toggleDictee(1)" class="w-full bg-purple-200 text-purple-700 py-3 rounded-2xl font-bold hover:bg-purple-300 transition">Voir le texte mystère</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEMAINES 2, 3, 4 (Similaires mais masquées) -->
+            <!-- Note: Pour la brièveté, le JS gère l'affichage dynamique des données pour les autres semaines -->
+            <div id="week-other" class="week-content hidden text-center py-20 bg-white rounded-[40px] border-4 border-gray-100">
+                <p class="text-2xl text-gray-400 font-bold">Chargement de l'aventure...</p>
+            </div>
+
+        </div>
+
+        <!-- TABLEAU DE BORD DES ÉTOILES -->
+        <div class="mt-12 bg-white p-8 rounded-[40px] shadow-xl border-8 border-yellow-200 relative overflow-hidden">
+            <div class="absolute -right-10 -top-10 text-9xl text-yellow-100 opacity-50 rotate-12"><i class="fas fa-medal"></i></div>
+            <h3 class="text-3xl text-center text-orange-500 mb-8 font-bold">Mes Étoiles de la Semaine</h3>
+            <div class="grid grid-cols-2 md:grid-cols-6 gap-6">
+                <div class="flex flex-col items-center">
+                    <span class="font-bold text-gray-500 mb-2">Lundi</span>
+                    <label class="cursor-pointer">
+                        <input type="checkbox" id="day-lundi" onchange="saveProgress()" class="hidden peer">
+                        <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center text-4xl border-4 border-gray-200 transition peer-checked:bg-yellow-400 peer-checked:border-yellow-500 peer-checked:text-white">⭐</div>
+                    </label>
+                </div>
+                <div class="flex flex-col items-center">
+                    <span class="font-bold text-gray-500 mb-2">Mardi</span>
+                    <label class="cursor-pointer">
+                        <input type="checkbox" id="day-mardi" onchange="saveProgress()" class="hidden peer">
+                        <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center text-4xl border-4 border-gray-200 transition peer-checked:bg-yellow-400 peer-checked:border-yellow-500 peer-checked:text-white">⭐</div>
+                    </label>
+                </div>
+                <div class="flex flex-col items-center">
+                    <span class="font-bold text-gray-500 mb-2">Mercredi</span>
+                    <label class="cursor-pointer">
+                        <input type="checkbox" id="day-mercredi" onchange="saveProgress()" class="hidden peer">
+                        <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center text-4xl border-4 border-gray-200 transition peer-checked:bg-yellow-400 peer-checked:border-yellow-500 peer-checked:text-white">⭐</div>
+                    </label>
+                </div>
+                <div class="flex flex-col items-center">
+                    <span class="font-bold text-gray-500 mb-2">Jeudi</span>
+                    <label class="cursor-pointer">
+                        <input type="checkbox" id="day-jeudi" onchange="saveProgress()" class="hidden peer">
+                        <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center text-4xl border-4 border-gray-200 transition peer-checked:bg-yellow-400 peer-checked:border-yellow-500 peer-checked:text-white">⭐</div>
+                    </label>
+                </div>
+                <div class="flex flex-col items-center">
+                    <span class="font-bold text-gray-500 mb-2">Vendredi</span>
+                    <label class="cursor-pointer">
+                        <input type="checkbox" id="day-vendredi" onchange="saveProgress()" class="hidden peer">
+                        <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center text-4xl border-4 border-gray-200 transition peer-checked:bg-yellow-400 peer-checked:border-yellow-500 peer-checked:text-white">⭐</div>
+                    </label>
+                </div>
+                <div class="flex flex-col items-center">
+                    <span class="font-bold text-gray-500 mb-2">Samedi</span>
+                    <label class="cursor-pointer">
+                        <input type="checkbox" id="day-samedi" onchange="saveProgress()" class="hidden peer">
+                        <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center text-4xl border-4 border-gray-200 transition peer-checked:bg-yellow-400 peer-checked:border-yellow-500 peer-checked:text-white">⭐</div>
+                    </label>
+                </div>
+            </div>
+            
+            <div id="reward-msg" class="hidden mt-10 p-6 bg-green-100 rounded-3xl text-center border-4 border-green-200 animate-bounce">
+                <p class="text-3xl text-green-700 font-bold">INCROYABLE ! TU ES UN CHAMPION ! 🎆🎉🏆</p>
+                <p class="text-green-600 mt-2">Tu as gagné ton diplôme pour cette semaine !</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- AUDIO FAKE (Effet sonore visuel) -->
+    <div id="sound-indicator" class="fixed bottom-4 right-4 bg-white px-4 py-2 rounded-full shadow-lg border-2 border-gray-200 text-sm hidden">
+        🔊 Son activé !
+    </div>
+
+    <script>
+        // DONNEES DU PROGRAMME
+        const content = {
+            1: {
+                title: "Les Fondations 🍎",
+                color: "blue",
+                words: [
+                    {m: "Dans", s: "D-ans", ex: "Le chat dort dans le panier."},
+                    {m: "Avec", s: "A-vec", ex: "Je joue avec ma balle."},
+                    {m: "Mais", s: "M-ais", ex: "Il pleut mais j'ai mon parapluie."},
+                    {m: "Aussi", s: "Au-ssi", ex: "Moi aussi je veux jouer !"},
+                    {m: "Comme", s: "Co-mme", ex: "Il court comme un lapin."}
+                ],
+                lecture: "Aujourd'hui, c'est <span class=\"syllable-1\">lun-</span><span class=\"syllable-2\">di</span>. Le <span class=\"syllable-1\">pe-</span><span class=\"syllable-2\">tit</span> <span class=\"syllable-1\">gar-</span><span class=\"syllable-2\">çon</span> est <b>dans</b> sa <span class=\"syllable-1\">cham-</span><span class=\"syllable-2\">bre</span> <b>avec</b> son robot. Il est <span class=\"syllable-1\">con-</span><span class=\"syllable-2\">tent</span> <b>mais</b> il doit <span class=\"syllable-1\">ran-</span><span class=\"syllable-2\">ger</span> ses jouets. <b>Comme</b> il est rapide, il finit vite.",
+                dictee: "Voici mon ami avec un livre dans son sac."
+            },
+            2: {
+                title: "Sons Magiques 🌟",
+                color: "orange",
+                words: [
+                    {m: "Demain", s: "De-main", ex: "Demain, nous irons au zoo."},
+                    {m: "Pendant", s: "Pen-dant", ex: "Il écoute pendant la classe."},
+                    {m: "Soudain", s: "Sou-dain", ex: "Soudain, le loup apparaît."},
+                    {m: "Longtemps", s: "Long-temps", ex: "La tortue marche longtemps."},
+                    {m: "Beaucoup", s: "Beau-coup", ex: "J'aime beaucoup lire."}
+                ],
+                lecture: "<b>Demain</b>, c'est l'anniversaire de Léon. Il <span class=\"syllable-1\">at-</span><span class=\"syllable-2\">tend</span> ce moment <span class=\"syllable-1\">de-</span><span class=\"syllable-2\">puis</span> <b>longtemps</b>. <b>Soudain</b>, on <span class=\"syllable-1\">son-</span><span class=\"syllable-2\">ne</span> à la porte. C'est le <span class=\"syllable-1\">fac-</span><span class=\"syllable-2\">teur</span> ! Il apporte <b>beaucoup</b> de <span class=\"syllable-1\">ca-</span><span class=\"syllable-2\">deaux</span>.",
+                dictee: "Demain, nous mangerons beaucoup de bonbons pendant la fête."
+            },
+            3: {
+                title: "Le Club des Pluriels 🐾",
+                color: "purple",
+                words: [
+                    {m: "Plusieurs", s: "Plu-sieurs", ex: "Il y a plusieurs billes."},
+                    {m: "Quelques", s: "Quel-ques", ex: "Voici quelques pommes."},
+                    {m: "Après", s: "A-près", ex: "On jouera après."},
+                    {m: "Certains", s: "Cer-tains", ex: "Certains chats sont noirs."},
+                    {m: "Petit", s: "Pe-tit", ex: "Le petit oiseau chante."}
+                ],
+                lecture: "<b>Après</b> l'école, les enfants vont au parc. Il y a <b>plusieurs</b> <span class=\"syllable-1\">vé-</span><span class=\"syllable-2\">los</span> sur l'herbe. <b>Quelques</b> <span class=\"syllable-1\">nua-</span><span class=\"syllable-2\">ges</span> cachent le <span class=\"syllable-1\">so-</span><span class=\"syllable-2\">leil</span>, alors il fait un peu frais. Un <b>petit</b> chien court après <b>certains</b> ballons.",
+                dictee: "Plusieurs petits chiens jouent après le repas."
+            },
+            4: {
+                title: "En Route vers la CE2 ! 🚀",
+                color: "emerald",
+                words: [
+                    {m: "Ensuite", s: "En-suite", ex: "Je mange, ensuite je joue."},
+                    {m: "Enfin", s: "En-fin", ex: "Enfin, le spectacle commence !"},
+                    {m: "Parce que", s: "Par-ce que", ex: "Je ris parce que c'est drôle."},
+                    {m: "Bientôt", s: "Bien-tôt", ex: "C'est bientôt l'été."},
+                    {m: "Encore", s: "En-core", ex: "Je veux encore un gâteau."}
+                ],
+                lecture: "Le <span class=\"syllable-1\">che-</span><span class=\"syllable-2\">va-</span><span class=\"syllable-1\">lier</span> monte sur son cheval. <b>Ensuite</b>, il traverse la forêt sombre. Il a peur <b>parce que</b> les arbres font du bruit. <b>Bientôt</b>, il voit le château. <b>Enfin</b>, il arrive à destination !",
+                dictee: "Bientôt, j'irai chez mon ami parce que nous voulons jouer encore."
+            }
+        };
+
+        let currentTimer = null;
+        let seconds = 0;
+        let currentWeek = 1;
+
+        function showWeek(n) {
+            currentWeek = n;
+            const data = content[n];
+            
+            // Mise à jour des onglets
+            document.querySelectorAll('button[id^="tab"]').forEach(t => t.classList.remove('tab-active'));
+            document.getElementById('tab' + n).classList.add('tab-active');
+
+            // On vide et on remplit la zone
+            const container = document.getElementById('week1');
+            container.innerHTML = `
+                <div class="lg:col-span-1 glass p-6 rounded-[40px] border-${data.color}-200">
+                    <h3 class="text-2xl text-${data.color}-500 mb-6 flex items-center font-bold">
+                        <i class="fas fa-gem mr-2 text-yellow-400"></i> Mots Trésors
+                    </h3>
+                    <div class="space-y-4">
+                        ${data.words.map((w, idx) => `
+                            <div class="p-4 bg-${data.color}-50 rounded-2xl border-2 border-${data.color}-100">
+                                <p class="text-2xl mb-1 tracking-widest"><span class="syllable-1">${w.s.split('-')[0]}-</span><span class="syllable-2">${w.s.split('-')[1] || ''}</span></p>
+                                <p class="text-sm text-gray-500 italic">"${w.ex}"</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="glass p-8 rounded-[40px] border-${data.color}-200">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+                            <h3 class="text-2xl text-${data.color}-500 font-bold mb-4 md:mb-0">⏱️ Chrono-Lecture</h3>
+                            <div class="flex items-center bg-gray-100 px-6 py-3 rounded-2xl">
+                                <span id="display1" class="text-4xl font-mono font-bold text-gray-800">00:00</span>
+                            </div>
+                        </div>
+                        <p class="text-2xl leading-relaxed text-gray-800 bg-white p-6 rounded-3xl border-2 border-gray-100 shadow-inner mb-6" style="line-height: 2.2;">
+                            ${data.lecture}
+                        </p>
+                        <div class="flex gap-4">
+                            <button onclick="toggleTimer(1)" id="btnTimer1" class="flex-1 bg-green-500 text-white text-xl py-4 rounded-3xl font-bold shadow-lg transform transition active:scale-95">Démarrer le Défi !</button>
+                            <button onclick="resetTimer(1)" class="bg-gray-200 text-gray-600 px-6 rounded-3xl hover:bg-gray-300 transition">
+                                <i class="fas fa-undo"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="glass p-8 rounded-[40px] border-purple-200 bg-purple-50 bg-opacity-50">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-purple-500 text-white p-3 rounded-2xl mr-4"><i class="fas fa-pencil-alt text-xl"></i></div>
+                            <h3 class="text-2xl text-purple-600 font-bold">La Dictée Mystère</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">⚠️ Réservé aux parents : Clique pour voir la phrase à dicter.</p>
+                        <div id="dictee-content-1" class="hidden p-4 bg-white border-4 border-dashed border-purple-300 rounded-2xl text-xl text-purple-900 mb-4">
+                            "${data.dictee}"
+                        </div>
+                        <button onclick="toggleDictee(1)" class="w-full bg-purple-200 text-purple-700 py-3 rounded-2xl font-bold hover:bg-purple-300 transition">Voir le texte mystère</button>
+                    </div>
+                </div>
+            `;
+            resetTimer(1);
+        }
+
+        // --- GESTION DES MODALS ---
+        function toggleInstructions() {
+            document.getElementById('instruction-modal').classList.toggle('hidden');
+        }
+
+        function toggleDictee(id) {
+            document.getElementById('dictee-content-' + id).classList.toggle('hidden');
+        }
+
+        // --- CHRONO ---
+        function toggleTimer(id) {
+            const btn = document.getElementById('btnTimer' + id);
+            const display = document.getElementById('display' + id);
+
+            if (!currentTimer) {
+                btn.textContent = "Stop !";
+                btn.classList.replace('bg-green-500', 'bg-red-500');
+                currentTimer = setInterval(() => {
+                    seconds++;
+                    let m = Math.floor(seconds / 60);
+                    let s = seconds % 60;
+                    display.textContent = `${m < 10 ? '0' + m : m}:${s < 10 ? '0' + s : s}`;
+                }, 1000);
+            } else {
+                clearInterval(currentTimer);
+                currentTimer = null;
+                btn.textContent = "Reprendre";
+                btn.classList.replace('bg-red-500', 'bg-green-500');
+            }
+        }
+
+        function resetTimer(id) {
+            clearInterval(currentTimer);
+            currentTimer = null;
+            seconds = 0;
+            document.getElementById('display' + id).textContent = "00:00";
+            const btn = document.getElementById('btnTimer' + id);
+            if (btn) {
+                btn.textContent = "Démarrer le Défi !";
+                btn.classList.remove('bg-red-500');
+                btn.classList.add('bg-green-500');
+            }
+        }
+
+        // --- PROGRESSION ---
+        const days = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+
+        function saveProgress() {
+            const progress = {};
+            days.forEach(d => progress[d] = document.getElementById('day-' + d).checked);
+            localStorage.setItem('magic_ce1_v2', JSON.stringify(progress));
+            checkReward();
+        }
+
+        function checkReward() {
+            const allChecked = days.every(d => document.getElementById('day-' + d).checked);
+            const msg = document.getElementById('reward-msg');
+            if (allChecked) {
+                msg.classList.remove('hidden');
+            } else {
+                msg.classList.add('hidden');
+            }
+        }
+
+        window.onload = () => {
+            const saved = localStorage.getItem('magic_ce1_v2');
+            if (saved) {
+                const progress = JSON.parse(saved);
+                days.forEach(d => {
+                    if (progress[d]) document.getElementById('day-' + d).checked = true;
+                });
+            }
+            checkReward();
+            showWeek(1); // Charge semaine 1 par défaut
+        }
+    </script>
+</body>
+</html>
